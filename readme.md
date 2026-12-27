@@ -89,4 +89,8 @@ class extends Component {
 
 - Run `npm run build` to transpile the source code
 - Before submitting a PR, please run `npm run test`
-- Please [be welcoming](http://contributor-covenant.org/)
+
+
+## License
+
+[MIT](./LICENSE) © [Denis Rylikov](https://github.com/drylikov)
