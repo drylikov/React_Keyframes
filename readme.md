@@ -11,91 +11,65 @@ A React component for creating frame-based animations.
 
 ![Demo](https://cloud.githubusercontent.com/assets/775227/14613178/24789406-05d6-11e6-8411-6ee929ae3f3e.gif)
 
+## Install
+
+```bash
+npm install react-keyframes
+```
+
+Or with Yarn:
+
+```bash
+yarn add react-keyframes
+```
+
 ## Example
 
-The following example will render contents in `Frame` one at a time every 500 ms.
+The following example renders the contents of `frames` one at a time every `500 ms`:
 
-```js
+```jsx
 import { Keyframes, Frame } from "react-keyframes";
 
-function MyComponent() {
+function AnimatedText() {
   return (
     <Keyframes>
-      <Frame duration={500}>This</Frame>
-      <Frame duration={500}>This is</Frame>
-      <Frame duration={500}>
-        This is <em>animated</em>.
-      </Frame>
+      <Frame duration={500}>Hi</Frame>
+      <Frame duration={500}>there!</Frame>
+      <Frame>Welcome</Frame>
     </Keyframes>
   );
 }
 ```
 
-## Usage
-
-Firstly, install the package:
-
-```js
-$ npm install --save react-keyframes
-```
-
 ## API
 
-### Keyframes
+### `<Keyframes>`
 
-**`<Keyframes { component = 'span' } />`**
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `component` | `string \| React.ComponentType` | `"span"` | Element type or React component rendered as the frame container. |
+| `children` | `React.ReactElement<FrameProps>[]` | — | Sequence of `<Frame>` elements to step through. |
+| `...rest` | `any` | — | Extra props are forwarded to the rendered container component. |
 
-- Use `import { Keyframes } from 'react-keyframes'`
-- The `component` prop specifies what component `Keyframes` renders as. You can pass the following:
-  - a React Component (i.e. `<Keyframes component={myComponent} />`)
-  - a React Fragment (i.e. `<Keyframes component={React.Fragment} />`)
-  - an HTML tag represented as a string (i.e. `<Keyframes component='div' />`)
-  - If nothing is passed, it defaults to "span"
-- Any additional, user-defined properties will become properties of the rendered component.
-- It must have only `Frame` as children.
-- Example:
+### `<Frame>`
 
-```js
-import { Component } from 'react';
-import { Keyframes, Frame } from 'react-keyframes';
-
-class extends Component {
-  render () {
-    return <Keyframes component="pre" delay={300} className="animation-test">
-      <Frame>foo</Frame>
-      <Frame>bar</Frame>
-    </Keyframes>;
-  }
-}
-```
-
-### Frame
-
-**`<Frame { duration = 0 } />`**
-
-- Use `import { Frame } from 'react-keyframes'`
-- The `duration` prop specifies the length of time that a frame should show (millisecond).
-- You have to put `Frame` in the order you want them animated.
-- Example:
-
-```js
-import { Component } from 'react';
-import { Keyframes, Frame } from 'react-keyframes';
-
-class extends Component {
-  render () {
-    return <Keyframes>
-      <Frame duration={100}>foo</Frame>
-      <Frame duration={200}>bar</Frame>
-    </Keyframes>;
-  }
-}
-```
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `duration` | `number` | `0` | Delay in milliseconds before advancing to the next frame. |
+| `component` | `string \| React.ComponentType` | `"span"` | Overrides the container component for this frame. |
+| `children` | `React.ReactNode` | — | Content displayed while this frame is active. |
 
 ## Contributing
 
-- Run `npm run build` to transpile the source code
-- Before submitting a PR, please run `npm run test`
+1. Run the test suite:
+   ```bash
+   yarn test
+   ```
+2. Run TypeScript type-checking:
+   ```bash
+   yarn tsc --noEmit
+   ```
+3. Open a pull request against the `drylikov` branch.
 
 
 ## License
