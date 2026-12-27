@@ -1,5 +1,12 @@
 # React Keyframes
 
+
+[![npm version](https://img.shields.io/npm/v/react-keyframes.svg)](https://www.npmjs.com/package/react-keyframes)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+
+
 A React component for creating frame-based animations.
 
 ![Demo](https://cloud.githubusercontent.com/assets/775227/14613178/24789406-05d6-11e6-8411-6ee929ae3f3e.gif)
