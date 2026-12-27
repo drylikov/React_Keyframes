@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  test-and-build:
+  test-and-typecheck:
     runs-on: ubuntu-latest
 
     steps:
@@ -27,5 +27,5 @@ jobs:
       - name: Run tests
         run: yarn test
 
-      - name: Build package
-        run: yarn --cwd packages/react-keyframes build
+      - name: Typecheck
+        run: yarn tsc --noEmit
