@@ -12,7 +12,7 @@ type State = {
 };
 
 export function Frame({
-  component,
+  component = "span",
   ...rest
 }: {
   children?: any;
@@ -33,12 +33,13 @@ export class Keyframes extends React.Component<Props, State> {
     };
   }
 
-  shouldComponentUpdate(_nextProps: Props, nextState: State) {
+  shouldComponentUpdate(nextProps: Props, nextState: State) {
     const { frameNum } = nextState;
     if (this.state.frameNum === frameNum) {
       return false;
     }
-    return frameNum >= 0 && frameNum < this.props.children.length;
+    const count = nextProps.children ? nextProps.children.length : 0;
+    return frameNum >= 0 && frameNum < count;
   }
 
   componentDidMount() {
@@ -67,7 +68,8 @@ export class Keyframes extends React.Component<Props, State> {
   requestNextFrame() {
     this.waitForDelay(() => {
       const frameNum = this.state.frameNum + 1;
-      if (this.props.children.length <= frameNum) {
+      const count = this.props.children ? this.props.children.length : 0;
+      if (count <= frameNum) {
         return;
       }
 
@@ -77,13 +79,16 @@ export class Keyframes extends React.Component<Props, State> {
 
   waitForDelay(fn: () => void) {
     const currentFrame = this.getFrame();
+    if (!currentFrame) {
+      return;
+    }
     // Defaults duration to 0
-    const delay = currentFrame.props.duration || 0;
+    const delay = (currentFrame.props && currentFrame.props.duration) || 0;
     clearTimeout(this.timer);
     this.timer = setTimeout(fn, delay);
   }
 
   getFrame() {
-    return this.props.children[this.state.frameNum];
+    return this.props.children ? this.props.children[this.state.frameNum] : undefined;
   }
 }
