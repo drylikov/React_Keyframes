@@ -1,4 +1,4 @@
-# React Keyframes
+# React keyframes
 
 
 [![npm version](https://img.shields.io/npm/v/react-keyframes.svg)](https://www.npmjs.com/package/react-keyframes)
